@@ -1,0 +1,40 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(uuid())
+  username     String        @unique
+  password     String
+  createdAt    DateTime      @default(now())
+  calculations Calculation[]
+}
+
+enum Operation {
+  START
+  ADD
+  SUBTRACT
+  MULTIPLY
+  DIVIDE
+}
+
+model Calculation {
+  id        String        @id @default(uuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id])
+  parentId  String?
+  parent    Calculation?  @relation("CalculationTree", fields: [parentId], references: [id])
+  children  Calculation[] @relation("CalculationTree")
+  operation Operation
+  operand   Float
+  result    Float
+  createdAt DateTime      @default(now())
+
+  @@index([parentId])
+}

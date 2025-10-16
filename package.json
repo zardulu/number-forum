@@ -1,0 +1,24 @@
+{
+  "name": "calculation-social-network",
+  "version": "1.0.0",
+  "description": "A social network where people communicate through mathematical operations",
+  "scripts": {
+    "start": "./start.sh",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down",
+    "docker:clean": "docker-compose down -v",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "test:all": "npm run test:backend && npm run test:frontend",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install"
+  },
+  "keywords": [
+    "social-network",
+    "calculations",
+    "react",
+    "nodejs",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT"
+}
